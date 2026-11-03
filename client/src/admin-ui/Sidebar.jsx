@@ -8,7 +8,7 @@ import {
   DollarSign, UserCheck, Bell, Target, LineChart, Bot, Brain, Layers, Video,
   Clapperboard, Star, Clock, PanelLeft, PanelLeftClose, GripVertical, Sparkles, Award,
   Library, UserSquare2, Building2, Cpu, Tag as TagIcon, Quote, LayoutGrid, Globe2, Wrench, Shapes,
-  FileSignature, UserRound, HandCoins, LayoutTemplate,
+  FileSignature, UserRound, HandCoins, LayoutTemplate, GraduationCap,
 } from 'lucide-react';
 import { TK, RADIUS, SHADOW, MOTION } from './tokens';
 import { Avatar } from './Primitives';
@@ -49,6 +49,7 @@ const buildAdminNav = (t, language) => {
     // a reusable template + live-preview wizard instead of hand-built HTML
     // per client. See server/models/proposals/ + components/proposal-template/.
     { to: '/app/admin/proposals',            label: ar ? 'العروض'            : 'Proposals',           icon: FileSignature,  group: g.proposals },
+    { to: '/app/admin/platform-offers',      label: ar ? 'عروض المنصات'      : 'Platform Offers',     icon: GraduationCap,  group: g.proposals },
     { to: '/app/admin/proposal-templates',   label: ar ? 'قوالب العروض'      : 'Templates',           icon: LayoutTemplate, group: g.proposals },
     { to: '/app/admin/libraries/proposalClients', label: ar ? 'عملاء العروض' : 'Proposal Clients',    icon: UserRound,      group: g.proposals },
     { to: '/app/admin/libraries/proposalServices', label: ar ? 'خدمات العروض' : 'Proposal Services',  icon: HandCoins,      group: g.proposals },

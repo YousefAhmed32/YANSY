@@ -85,6 +85,8 @@ const AdminProposalTemplateEditor = lazy(() => import('./pages/AdminProposalTemp
 const AdminProposalImport       = lazy(() => import('./pages/AdminProposalImport'));
 const AdminProposalImportEditor = lazy(() => import('./pages/AdminProposalImportEditor'));
 const ProjectBriefResume        = lazy(() => import('./pages/ProjectBriefResume'));
+const AcademyGuidePage          = lazy(() => import('./pages/AcademyGuidePage'));
+const AdminPlatformOffers       = lazy(() => import('./pages/AdminPlatformOffers'));
 
 /* ── Branded page loader ──────────────────────────────────────────────────── */
 const PageLoader = () => (
@@ -164,6 +166,8 @@ const AnimatedRoutes = () => {
               a shared proposal link is its own branded document (see
               ProposalRenderer), not a page inside the marketing site's nav. ── */}
           <Route path="/p/:slug" element={<ProposalPublicPage />} />
+          <Route path="/academy-guide" element={<AcademyGuidePage />} />
+          <Route path="/platform-offers" element={<AcademyGuidePage />} />
           <Route path="/brief/:token" element={<ProjectBriefResume />} />
 
           {/* ── Auth — no transition, instant ── */}
