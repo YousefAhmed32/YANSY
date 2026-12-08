@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
   MessageCircle,
   Mic,
@@ -11,7 +11,6 @@ import {
   MessagesSquare,
 } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
-import api from '../../utils/api';
 import SectionHeader from '../SectionHeader';
 import Reveal from '../Reveal';
 import VoiceNoteCard from './VoiceNoteCard';
@@ -156,17 +155,8 @@ const ClientProof = ({ isRTL: isRTLProp, onStartProject }) => {
   const { isRTL: ctxRTL } = useLanguage();
   const isRTL = isRTLProp ?? ctxRTL;
 
-  const [reviews, setReviews] = useState(STATIC_REVIEWS);
   const [playingId, setPlayingId] = useState(null);
   const [lightboxIndex, setLightboxIndex] = useState(null);
-
-  useEffect(() => {
-    let alive = true;
-    api.get('/testimonials').then((r) => {
-      if (alive && r.data?.length > 0) setReviews(r.data);
-    }).catch(() => {});
-    return () => { alive = false; };
-  }, []);
 
   const onPrev = useCallback(
     () => setLightboxIndex((i) => (i - 1 + CHAT_SCREENSHOTS.length) % CHAT_SCREENSHOTS.length),
@@ -182,7 +172,7 @@ const ClientProof = ({ isRTL: isRTLProp, onStartProject }) => {
   const voiceTag = isRTL ? 'رسالة صوتية' : 'Voice Note';
   // 3 strong reviews, not 6 stacked ones — enough to establish the pattern
   // ("this keeps happening") without turning into a scroll of same-shaped cards.
-  const shownReviews = reviews.slice(0, 3);
+  const shownReviews = STATIC_REVIEWS.slice(0, 3);
 
   return (
     <section
