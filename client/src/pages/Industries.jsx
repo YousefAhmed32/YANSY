@@ -152,6 +152,7 @@ const INDUSTRIES = [
     solutionsEN: ['Custom high-speed storefront', 'Guest checkout flow', 'Inventory & order management', 'Search & analytics built in'],
     solutionsAR: ['واجهة متجر مخصصة وسريعة', 'دفع بدون تسجيل إجباري', 'إدارة مخزون وطلبات', 'بحث وتحليلات مدمجة'],
     caseStudySlug: 'sprintstore',
+    productLink: { to: '/pos', en: 'Meet YANSY POS, our ready-made retail system', ar: 'تعرّف على YANSY POS، سيستمنا الجاهز للمحلات' },
     serviceSlug: 'ecommerce-development',
   },
 ];
@@ -228,6 +229,19 @@ const IndustryCard = ({ industry, isRTL, onStartProject, visible, delay }) => {
       </ul>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, borderTop: '1px solid rgb(var(--border-light))', paddingTop: 14, marginTop: 4 }}>
+        {industry.productLink && (
+          <Link
+            to={industry.productLink.to}
+            style={{
+              display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6,
+              fontSize: 12.5, fontWeight: 700, color: industry.accent, textDecoration: 'none',
+              flexDirection: isRTL ? 'row-reverse' : 'row',
+            }}
+          >
+            <span>{isRTL ? industry.productLink.ar : industry.productLink.en}</span>
+            <ArrowRight style={{ width: 13, height: 13, transform: isRTL ? 'scaleX(-1)' : 'none', flexShrink: 0 }} aria-hidden />
+          </Link>
+        )}
         {cs && (
           <Link
             to={`/case-studies/${cs.slug}`}

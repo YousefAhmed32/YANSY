@@ -8,11 +8,13 @@ import LanguageSelector from './LanguageSelector';
 import MobileLangToggle from './MobileLangToggle';
 import { trackCTAClick } from '../utils/analytics';
 
-const Header = ({ onStartProject, onMenuOpenChange }) => {
+const Header = ({ onStartProject, onMenuOpenChange, startProjectLabel, startProjectEvent = 'start_project_cta' }) => {
   const { isAuthenticated, user } = useSelector(s => s.auth);
   const { t }    = useTranslation();
   const { isRTL } = useLanguage();
   const location = useLocation();
+
+  const projectLabel = startProjectLabel ?? t('landing.hero.cta', 'Start a Project');
 
   const [scrolled,       setScrolled]       = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -65,6 +67,7 @@ const Header = ({ onStartProject, onMenuOpenChange }) => {
   const NAV = [
     { labelKey: 'landing.nav.portfolio',  def: isRTL ? 'أعمالنا' : 'Portfolio',   href: '/portfolio' },
     { labelKey: 'landing.nav.industries', def: isRTL ? 'القطاعات' : 'Industries', href: '/industries' },
+    { labelKey: 'landing.nav.pos',        def: isRTL ? 'نقاط البيع' : 'POS',     href: '/pos' },
     { labelKey: 'landing.nav.blog',       def: isRTL ? 'المدونة' : 'Blog',        href: '/blog' },
     { labelKey: 'landing.nav.contact',    def: isRTL ? 'تواصل'   : 'Contact',     href: '/contact' },
   ];
@@ -100,7 +103,7 @@ const Header = ({ onStartProject, onMenuOpenChange }) => {
           border-radius: 1px;
         }
         .ynav-link:hover { color: rgb(var(--text-primary)); }
-        .ynav-link:hover::after, .ynav-link.active::after { transform: scaleX(1); }
+        .ynav-link:hover::after, .ynav-link[aria-current="page"]::after { transform: scaleX(1); }
 
         .desk-nav, .desk-right { display: none; }
         .mob-cluster { display: flex; }
@@ -167,10 +170,11 @@ const Header = ({ onStartProject, onMenuOpenChange }) => {
             className="desk-nav"
             role="navigation"
             aria-label={t('landing.nav.mainNavLabel', 'Main navigation')}
-            style={{ alignItems: 'center', gap: '36px' }}
+            style={{ alignItems: 'center', gap: 'clamp(16px, 2.5vw, 36px)' }}
           >
-            {NAV.map((item, i) => (
-              <Link key={i} to={item.href} className="ynav-link">
+            {NAV.map(item => (
+              <Link key={item.href} to={item.href} className="ynav-link"
+                aria-current={location.pathname === item.href ? 'page' : undefined}>
                 {t(item.labelKey, item.def)}
               </Link>
             ))}
@@ -206,13 +210,13 @@ const Header = ({ onStartProject, onMenuOpenChange }) => {
                 </Link>
                 <button
                   onClick={() => {
-                    trackCTAClick('start_project_cta', 'header');
+                    trackCTAClick(startProjectEvent, 'header');
                     onStartProject?.();
                   }}
                   className="btn-primary"
                   style={{ fontSize: '12.5px', padding: '9px 20px' }}
                 >
-                  {t('landing.hero.cta', 'Start a Project')}
+                  {projectLabel}
                 </button>
               </>
             )}
@@ -277,7 +281,7 @@ const Header = ({ onStartProject, onMenuOpenChange }) => {
               <button
                 ref={firstFocRef}
                 onClick={() => {
-                  trackCTAClick('start_project_cta', 'mobile_drawer');
+                  trackCTAClick(startProjectEvent, 'mobile_drawer');
                   setMobileMenuOpen(false);
                   onStartProject?.();
                 }}
@@ -289,7 +293,7 @@ const Header = ({ onStartProject, onMenuOpenChange }) => {
                 }}
               >
                 <span style={{ fontSize: '1.05rem', fontWeight: 700, letterSpacing: '-0.01em' }}>
-                  {t('landing.hero.cta', 'Start a Project')}
+                  {projectLabel}
                 </span>
                 <ArrowUpRight style={{ width: 20, height: 20, flexShrink: 0 }} aria-hidden />
               </button>
@@ -308,9 +312,10 @@ const Header = ({ onStartProject, onMenuOpenChange }) => {
                 };
                 return (
                   <Link
-                    key={i}
+                    key={item.href}
                     ref={i === 0 && isAuthenticated ? firstFocRef : null}
                     to={item.href}
+                    aria-current={location.pathname === item.href ? 'page' : undefined}
                     onClick={() => setMobileMenuOpen(false)}
                     style={{ ...styles }}
                   >

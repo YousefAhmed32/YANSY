@@ -14,6 +14,7 @@ import HeroSection      from '../components/HeroSection';
 import PortfolioSection from '../components/PortfolioSection';
 import FloatingActionMenu from '../components/FloatingActionMenu';
 import MobileStickyBar from '../components/MobileStickyBar';
+import PosHomepageFeature from '../components/pos/PosHomepageFeature';
 import '../styles/home-mobile.css';
 
 import MetricsSection  from '../sections/MetricsSection';
@@ -110,6 +111,7 @@ const Home = () => {
 
       <HeroSection onStartProject={open} />
       <CustomSoftwareSection isRTL={isRTL} />
+      <PosHomepageFeature />
       <Suspense fallback={null}>
         <TrustedByLogos />
       </Suspense>

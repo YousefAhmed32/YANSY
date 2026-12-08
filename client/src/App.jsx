@@ -86,6 +86,7 @@ const AdminProposalImport       = lazy(() => import('./pages/AdminProposalImport
 const AdminProposalImportEditor = lazy(() => import('./pages/AdminProposalImportEditor'));
 const ProjectBriefResume        = lazy(() => import('./pages/ProjectBriefResume'));
 const AcademyGuidePage          = lazy(() => import('./pages/AcademyGuidePage'));
+const RetailPosPage            = lazy(() => import('./pages/RetailPosPage'));
 const AdminPlatformOffers       = lazy(() => import('./pages/AdminPlatformOffers'));
 
 /* ── Branded page loader ──────────────────────────────────────────────────── */
@@ -167,6 +168,7 @@ const AnimatedRoutes = () => {
               ProposalRenderer), not a page inside the marketing site's nav. ── */}
           <Route path="/p/:slug" element={<ProposalPublicPage />} />
           <Route path="/academy-guide" element={<AcademyGuidePage />} />
+          <Route path="/pos" element={<RetailPosPage />} />
           <Route path="/platform-offers" element={<AcademyGuidePage />} />
           <Route path="/brief/:token" element={<ProjectBriefResume />} />
 
